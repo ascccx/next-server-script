@@ -1255,7 +1255,8 @@ function generate_route_rules() {
         "regexp:(^|\\.)ixiaochuan\\.cn",
         "regexp:(^|\\.)duitang\\.com",
         "regexp:(^|\\.)renren\\.com",
-        "regexp:(^|\\.)meituan\\.net"
+        "regexp:(^|\\.)meituan\\.net",
+        "userlocations.googleapis.com"
       ]
     },
     {
