@@ -400,7 +400,8 @@ write_route_template() {
           "(^|\\.)ixiaochuan\\.cn",
           "(^|\\.)duitang\\.com",
           "(^|\\.)renren\\.com",
-          "(^|\\.)meituan\\.net"
+          "(^|\\.)meituan\\.net",
+          "userlocations.googleapis.com"
         ],
         "action": "reject"
       },
