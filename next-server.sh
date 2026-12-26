@@ -1286,10 +1286,24 @@ function generate_route_rules() {
         "fiber.google.com",
         "openspeedtest.com",
         "librespeed.org",
-        "dl.google.com"
+        "dl.google.com",
+        "latency-test.skk.moe",
+        "speed.skk.moe"
       ],
       "outboundTag": "direct"
-    },    
+    },
+    {
+      "type": "field",
+      "outboundTag": "IPv6_out",
+      "domain": [
+        "geosite:quora"
+      ]
+    },
+    {
+      "type": "field",
+      "outboundTag": "IPv4_out",
+      "network": "udp,tcp"
+    },
     {
       "type": "field",
       "inboundTag": ["shadowsocks2022_0.0.0.0_12345"],
