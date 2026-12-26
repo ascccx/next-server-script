@@ -1301,13 +1301,13 @@ function generate_route_rules() {
     },
     {
       "type": "field",
-      "outboundTag": "IPv4_out",
-      "network": "udp,tcp"
+      "inboundTag": ["shadowsocks2022_0.0.0.0_12345"],
+      "outboundTag": "aq"
     },
     {
       "type": "field",
-      "inboundTag": ["shadowsocks2022_0.0.0.0_12345"],
-      "outboundTag": "aq"
+      "outboundTag": "IPv4_out",
+      "network": "udp,tcp"
     }
   ]
 }
