@@ -42,14 +42,22 @@ fi
 
 # 检查系统架构
 ARCH=$(uname -m)
-if [[ "$ARCH" == "x86_64" ]]; then
-    DOWNLOAD_URL="https://github.com/ascccx/NeXT-Server-Xray/releases/download/0.3.21/next-server-linux-amd64.zip"
-elif [[ "$ARCH" == "aarch64" ]]; then
-    DOWNLOAD_URL="https://github.com/ascccx/NeXT-Server-Xray/releases/download/0.3.20/next-server-linux-arm64.zip"
-else
-    echo -e "${YELLOW}警告：当前系统架构为 $ARCH，不支持安装 NeXT-Server。${NC}"
+case "$ARCH" in
+    x86_64)  ARCH_NAME="amd64" ;;
+    aarch64) ARCH_NAME="arm64" ;;
+    *)
+        echo -e "${YELLOW}警告：当前系统架构为 $ARCH，不支持安装 NeXT-Server。${NC}"
+        exit 1
+        ;;
+esac
+
+# 自动获取最新 Release 版本
+LATEST_TAG=$(curl -s https://api.github.com/repos/ascccx/NeXT-Server-Xray/releases/latest | grep '"tag_name"' | cut -d'"' -f4)
+if [ -z "$LATEST_TAG" ]; then
+    echo -e "${RED}❌ 获取最新版本失败，请检查网络${NC}"
     exit 1
 fi
+DOWNLOAD_URL="https://github.com/ascccx/NeXT-Server-Xray/releases/download/$LATEST_TAG/NeXT-Server-$LATEST_TAG-linux-$ARCH_NAME.tar.gz"
 
 INSTALL_DIR="/etc/next-server"
 SERVICE_FILE="/etc/systemd/system/next-server.service"
